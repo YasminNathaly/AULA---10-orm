@@ -90,4 +90,19 @@ cadastrar()
 def atualizar():
     with Session() as session:
         try:
-            macarrao_com_molho_branco =
+            sushi = session.query(Restaurante).filter_by(nome="Sushi do bom").first()
+            macarrao_com_molho_branco = session.query(Prato).filter_by(nome="Pudim de leite").first()
+            
+            print(f"\nAntes - macarrão pertence a {macarrao_com_molho_branco.restaurante.nome}")
+            
+            # Realiza a alteração no objeto
+            macarrao_com_molho_branco.restaurante = sushi
+            
+            # ENVIA as alterações para o banco de dados
+            session.commit() 
+            
+            print(f"Depois - Macarrão agora pertence a {macarrao_com_molho_branco.restaurante.nome}")
+
+        except Exception as erro:
+            session.rollback()
+            print(f"Ocorreu um erro: {erro}")
