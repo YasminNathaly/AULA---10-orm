@@ -106,3 +106,4 @@ def atualizar():
         except Exception as erro:
             session.rollback()
             print(f"Ocorreu um erro: {erro}")
+            #Vericando 
