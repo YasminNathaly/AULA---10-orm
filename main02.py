@@ -180,4 +180,23 @@ def deletar():
         except Exception as erro:
             session.rollback()
             print(f"Ocorreu um erro {erro}")
-deletar()
+# deletar()
+
+def listar():
+    with Session() as session:
+        try:
+            # Restaurantes > seus pratos
+            restaturantes = session.query(Restaurante).all()
+            for rest in restaturantes:
+                print(f"\n{rest.nome} - {rest.cidade}")
+
+            # Pratos > seu restaurante
+            print("\nTodos os pratos")
+            pratos = session.query(Prato).all()
+            for prato in pratos:
+                print(f"{prato.nome} - R$ {prato.preco}")
+        except Exception as erro:
+            session.rollback()
+            print(f"Ocorreu um erro {erro}")
+
+listar()
