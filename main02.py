@@ -48,7 +48,7 @@ Session = sessionmaker(bind=engine)
 def cadastrar():
     nome_restaurante1 = input("Digite o nome do seu restaurante: ").capitalize()
     nome_restaurante2 = input("Digite o nome do seu restaurante: ").capitalize()
-    
+
     prato1 = input("Digite o nome do prato1: ").capitalize()
     prato2 = input("Digite o nome do prato2: ").capitalize()
     prato3 = input("Digite o nome do prato3: ").capitalize()
@@ -86,3 +86,8 @@ def cadastrar():
             print(f"Ocorreu um erro {erro}")
 
 cadastrar()
+
+def atualizar():
+    with Session() as session:
+        try:
+            macarrao_com_molho_branco =
